@@ -143,3 +143,31 @@ export function computeStudy(reactionSession: string | null, stock: PriceSeries 
     impactRule: IMPACT_RULE,
   };
 }
+
+export interface ArPoint { k: number; date: string; ar: number; car: number }
+
+/**
+ * Daily market-adjusted abnormal returns for sessions k = -pre..+post around the
+ * reaction session (k = 0), with CAR cumulated from k = -pre. Stops at the first
+ * missing benchmark observation; never fills gaps with zero.
+ */
+export function arPath(reactionSession: string | null, stock: PriceSeries | undefined, bench: PriceSeries | undefined, pre = 5, post = 10): ArPoint[] {
+  if (!reactionSession || !stock || stock.error || !bench) return [];
+  const bars = cleanBars(stock.bars);
+  const R = bars.findIndex((b) => b.date >= reactionSession);
+  if (R < 1) return [];
+  const bMap = new Map(bench.bars.filter((b) => b.close).map((b) => [b.date, b.close as number]));
+  const out: ArPoint[] = [];
+  let car = 0;
+  for (let k = -pre; k <= post; k++) {
+    const i = R + k;
+    if (i < 1) continue;
+    if (i >= bars.length) break;
+    const m0 = bMap.get(bars[i - 1].date), m1 = bMap.get(bars[i].date);
+    if (!m0 || !m1) break;
+    const ar = pct(bars[i].close as number, bars[i - 1].close as number) - pct(m1, m0);
+    car += ar;
+    out.push({ k, date: bars[i].date, ar, car });
+  }
+  return out;
+}
