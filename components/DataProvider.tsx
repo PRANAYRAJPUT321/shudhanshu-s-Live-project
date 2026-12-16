@@ -63,7 +63,7 @@ async function fetchPrices(symbols: string[], from: string, to: string): Promise
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {
-  const [source, setSourceState] = useState<Source>("demo");
+  const [source, setSourceState] = useState<Source>("live");
   const [preset, setPreset] = useState<Preset>("1M");
   const [custom, setCustom] = useState(() => ({ from: addDays(todayIst(), -29), to: todayIst() }));
   const [limit, setLimit] = useState(50);
