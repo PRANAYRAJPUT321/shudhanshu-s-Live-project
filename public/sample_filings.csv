@@ -1,0 +1,12 @@
+announcement_id,symbol,company_name,announcement_time,subject,source_url,source_exchange,attachment_url
+SAMPLE-001,reliance,Reliance Industries Ltd,2026-10-16 08:40:00,SYNTHETIC SAMPLE - Financial Results,https://example.com/sample/1,NSE,
+SAMPLE-002,TCS,Tata Consultancy Services Ltd,2026-10-09 16:05:00,SYNTHETIC SAMPLE - Outcome of Board Meeting,https://example.com/sample/2,NSE,
+SAMPLE-003,INFY,Infosys Ltd,2026-10-15T11:20:00+05:30,SYNTHETIC SAMPLE - Press Release,https://example.com/sample/3,NSE,
+SAMPLE-004,HDFCBANK,HDFC Bank Ltd,2026-10-18 11:00:00,SYNTHETIC SAMPLE - Sunday filing (non-trading day),https://example.com/sample/4,NSE,
+SAMPLE-005,SBIN,State Bank of India,2026-10-23T10:00:00Z,SYNTHETIC SAMPLE - UTC timestamp converts to 15:30 IST,https://example.com/sample/5,NSE,
+,ITC,ITC Ltd,16-Oct-2026 15:30:01,SYNTHETIC SAMPLE - post-market by one second,https://example.com/sample/6,NSE,
+,LT,Larsen & Toubro Ltd,2026-10-14 09:14:59,SYNTHETIC SAMPLE - pre-market boundary,https://example.com/sample/7,NSE,
+SAMPLE-001,RELIANCE,Reliance Industries Ltd,2026-10-16 08:40:00,SYNTHETIC SAMPLE - duplicate ID in upload,https://example.com/sample/1,NSE,
+SAMPLE-009,WIPRO,Wipro Ltd,not a date,SYNTHETIC SAMPLE - invalid timestamp,https://example.com/sample/9,NSE,
+SAMPLE-010,AXISBANK,Axis Bank Ltd,2026-10-12 17:45:00,SYNTHETIC SAMPLE - bad URL,www.example.com/sample/10,NSE,
+SAMPLE-011,,Unknown Company,2026-10-12 12:00:00,SYNTHETIC SAMPLE - blank symbol,https://example.com/sample/11,NSE,

@@ -1,0 +1,26 @@
+{
+  "name": "filinglens-timing-effect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FilingLens - Does announcement timing affect price reaction? Pre-market vs post-market NSE filings (PGDM capstone)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "papaparse": "^5.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/papaparse": "^5.3.15",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "type": "module"
+}
